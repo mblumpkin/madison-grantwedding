@@ -38,6 +38,45 @@ const HOTELS = [
   { name: 'Holiday Inn Orlando – I-Drive North by IHG', price: 160, church: { miles: 5.5, minutes: 16 }, portofino: { miles: 2.1, minutes: 8 }, url: 'https://www.ihg.com/holidayinn/hotels/us/en/orlando/orlaw/hoteldetail', note: 'Outdoor pool and 24-hour fitness center' },
   { name: 'Cambria Hotel Orlando Universal Blvd', price: 125, church: { miles: 5.5, minutes: 17 }, portofino: { miles: 2.0, minutes: 9 }, url: 'https://www.choicehotels.com/florida/orlando/cambria-hotels/flh30', note: '' },
   { name: 'Universal’s Cabana Bay Beach Resort', price: 225, church: { miles: 3.6, minutes: 9 }, portofino: { miles: 2.6, minutes: 9 }, url: 'https://www.universalorlando.com/web/en/us/places-to-stay/universals-cabana-bay-beach-resort', note: 'Universal hotel with Early Park Admission' },
+  { name: 'Best Western Orlando Gateway Hotel', price: 105, church: { miles: 5.3, minutes: 16 }, portofino: { miles: 2.0, minutes: 9 }, url: 'https://www.bestwestern.com/en-us/book/hotel/orlando/best-western-orlando-gateway-hotel/10380', note: '' },
+];
+
+// "Things to Do in Orlando" (Travel → Cose da Fare). One line per spot:
+//   category  'food', 'activities' or 'relax' (the tabs)
+//   name      the place;  where: the area it's in
+//   price     0 = free, 1 = $ (under $25 per person), 2 = $$ ($25–50),
+//             3 = $$$ ($50–100), 4 = $$$$ (over $100)
+//   cost      a short price detail, e.g. '$6 per car' (optional)
+//   from      distance from Portofino Bay: miles and minutes, by car unless
+//             walk: true. Use miles: 0 for spots at the hotel.
+//   note      a sentence about it (optional); ours: true adds a little heart
+//   map       what to search for on Google Maps, if name + where isn't enough
+// Checked December 2026 (Google Maps for distances).
+const THINGS_TO_DO = [
+  // Food
+  { category: 'food', name: 'The Toothsome Chocolate Emporium & Savory Feast Kitchen', where: 'Universal CityWalk', price: 2, from: { miles: 1.0, minutes: 21, walk: true }, note: 'Home of Madi’s favorite dessert: the chocolate crème brûlée.', ours: true },
+  { category: 'food', name: 'Whispering Canyon Cafe', where: 'Disney’s Wilderness Lodge', price: 2, cost: 'Skillets about $45 per person', from: { miles: 16.6, minutes: 26 }, note: 'Known for its playful servers. This is where the staff brought Grant a jug of water for his birthday!', ours: true },
+  { category: 'food', name: 'ʻOhana', where: 'Disney’s Polynesian Village Resort', price: 3, cost: 'Dinner about $67 per adult', from: { miles: 16.6, minutes: 26 }, note: 'An all-you-care-to-eat, family-style island feast.' },
+  { category: 'food', name: 'Mama Della’s Ristorante', where: 'Loews Portofino Bay Hotel', price: 3, cost: 'Entrées about $30–40', from: { miles: 0 }, note: 'Family-style Italian without leaving the harbor.' },
+  { category: 'food', name: 'Uno Pizzeria & Grill', where: 'International Drive', price: 1, from: { miles: 3.1, minutes: 14 }, note: 'Chicago-style deep-dish pizza.', map: 'Uno Pizzeria & Grill, 8250 International Dr, Orlando, FL' },
+  { category: 'food', name: 'Gideon’s Bakehouse', where: 'Disney Springs', price: 1, from: { miles: 11.7, minutes: 20 }, note: 'Famously giant cookies. Expect a line, so go early.' },
+  { category: 'food', name: 'Dole Whip at Pineapple Lanai', where: 'Disney’s Polynesian Village Resort', price: 1, from: { miles: 16.6, minutes: 26 }, note: 'A classic Dole Whip, no park ticket needed. Pair it with a monorail ride.', map: 'Pineapple Lanai, Disney’s Polynesian Village Resort' },
+
+  // Activities
+  { category: 'activities', name: 'Universal CityWalk', where: 'Universal Orlando Resort', price: 0, cost: 'Free to walk', from: { miles: 0.8, minutes: 19, walk: true }, note: 'Restaurants, shops, and live music between the parks.' },
+  { category: 'activities', name: 'Universal Studios & Islands of Adventure', where: 'Universal Orlando Resort', price: 4, cost: 'Ticket prices vary by date', from: { miles: 0.8, minutes: 18, walk: true }, note: 'Where we took our first vacation together!', ours: true, map: 'Universal Studios Florida' },
+  { category: 'activities', name: 'Epic Universe', where: 'Universal Orlando Resort', price: 4, cost: 'Ticket prices vary by date', from: { miles: 5.3, minutes: 14 }, note: 'Universal’s newest theme park, opened in 2025.', map: 'Universal Epic Universe' },
+  { category: 'activities', name: 'Disney Springs', where: 'Walt Disney World', price: 0, cost: 'Free to walk and park', from: { miles: 11.7, minutes: 20 }, note: 'A waterfront stroll lined with shops, restaurants, and entertainment.' },
+  { category: 'activities', name: 'Disney’s BoardWalk', where: 'Walt Disney World', price: 0, cost: 'Free to walk', from: { miles: 13.4, minutes: 25 }, note: 'A seaside-style boardwalk on Crescent Lake, especially charming at night, and one of our favorite spots to go pin trading!', ours: true },
+  { category: 'activities', name: 'Disney Resort Monorail', where: 'Walt Disney World', price: 0, cost: 'Free to ride', from: { miles: 16.5, minutes: 24 }, note: 'Loop past the Contemporary, Polynesian, and Grand Floridian resorts, no park ticket needed.', map: 'Transportation and Ticket Center, Walt Disney World' },
+  { category: 'activities', name: 'Kennedy Space Center Visitor Complex', where: 'Florida’s Space Coast', price: 3, cost: 'Adults about $77', from: { miles: 58.6, minutes: 61 }, note: 'See real rockets and the Space Shuttle Atlantis. Plan on a full day.' },
+
+  // Relax
+  { category: 'relax', name: 'Lake Eola Park', where: 'Downtown Orlando', price: 0, cost: 'Free', from: { miles: 11.4, minutes: 20 }, note: 'Stroll the loop around the lake, or rent a swan paddle boat.' },
+  { category: 'relax', name: 'Harry P. Leu Gardens', where: 'Orlando', price: 1, cost: '$15 per adult', from: { miles: 14.0, minutes: 26 }, note: 'Fifty acres of gardens, with camellias in bloom all winter.' },
+  { category: 'relax', name: 'Winter Park Scenic Boat Tour', where: 'Winter Park', price: 1, cost: '$20 per adult', from: { miles: 16.1, minutes: 30 }, note: 'An hour gliding through Winter Park’s chain of lakes. Pair it with a stroll down Park Avenue.', map: 'Scenic Boat Tour, 312 E Morse Blvd, Winter Park, FL' },
+  { category: 'relax', name: 'Wekiwa Springs State Park', where: 'Apopka', price: 1, cost: '$6 per car', from: { miles: 25.9, minutes: 35 }, note: 'A crystal-clear spring that stays about 72° year-round. Day-use reservations are required.' },
+  { category: 'relax', name: 'Blue Spring State Park', where: 'Orange City', price: 1, cost: '$6 per car', from: { miles: 42.4, minutes: 53 }, note: 'In January, hundreds of manatees gather in the warm spring. No swimming during manatee season.' },
 ];
 
 /* ========================================================================== */
@@ -53,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSky();
   initNav();
   initHotels(); // before initReveal so the new cards fade in too
+  initThingsToDo();
   initReveal();
   initConstellation();
   initLocks();
@@ -443,6 +483,106 @@ function initHotels() {
       b.setAttribute('aria-pressed', String(b === button));
     });
     sortBy(button.dataset.sort);
+  });
+}
+
+/* Travel: things to do (Food / Activities / Relax tabs)
+   ========================================================================== */
+
+const PRICE_GUIDE = ['Free', 'Under $25 per person', '$25–50 per person', '$50–100 per person', 'Over $100 per person'];
+
+function initThingsToDo() {
+  const grid = document.querySelector('[data-todo]');
+  if (!grid || !THINGS_TO_DO.length) return;
+
+  const price = (level) => {
+    if (level == null) return '&mdash;';
+    if (level === 0) return 'Free';
+    return `${'$'.repeat(level)}<span class="spot__off">${'$'.repeat(4 - level)}</span>`;
+  };
+
+  // "Free to walk" reads as "Free · to walk" next to the big "Free"
+  const priceDetail = (spot) => {
+    if (spot.price === 0) return (spot.cost || '').replace(/^free\b\s*/i, '');
+    return spot.cost || PRICE_GUIDE[spot.price] || '';
+  };
+
+  const distance = (d) => {
+    if (!d || d.miles == null) return '&mdash;';
+    if (d.miles === 0) return 'At the hotel';
+    const time = d.minutes != null ? ` <span>&middot; ${d.minutes} min${d.walk ? ' walk' : ''}</span>` : '';
+    return `${Number(d.miles).toFixed(1)} mi${time}`;
+  };
+
+  const cards = THINGS_TO_DO.map((spot, index) => {
+    const card = document.createElement('article');
+    card.className = 'hotel spot reveal';
+    const detail = priceDetail(spot);
+    const query = spot.map || [spot.name, spot.where || 'Orlando, FL'].join(', ');
+    const srPrice = spot.price === 0 ? 'Free' : `Price level ${spot.price} of 4`;
+    card.innerHTML = `
+      ${spot.where ? `<p class="spot__where">${escapeHtml(spot.where)}</p>` : ''}
+      <h5 class="hotel__name">${escapeHtml(spot.name)}</h5>
+      <p class="hotel__price">
+        <span class="hotel__amount" aria-hidden="true">${price(spot.price)}</span>
+        <span class="visually-hidden">${srPrice}.</span>
+        ${detail ? `<span class="hotel__per">${escapeHtml(detail)}</span>` : ''}
+      </p>
+      <dl class="hotel__distances">
+        <div class="hotel__distance">
+          <dt><svg aria-hidden="true"><use href="#i-boat" /></svg>From Portofino</dt>
+          <dd>${distance(spot.from)}</dd>
+        </div>
+      </dl>
+      ${spot.note ? `<p class="hotel__note${spot.ours ? ' spot__ours' : ''}">${spot.ours ? '<svg aria-hidden="true"><use href="#i-heart" /></svg>' : ''}${escapeHtml(spot.note)}</p>` : ''}
+      <a class="hotel__link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(query)}" target="_blank" rel="noopener">View on map</a>
+    `;
+    return { spot, index, card };
+  });
+
+  let category = 'food';
+  let sortKey = 'price';
+  const values = {
+    price: (s) => s.price,
+    distance: (s) => (s.from ? s.from.miles : null),
+  };
+  const compare = (key, a, b) => {
+    const va = values[key](a.spot);
+    const vb = values[key](b.spot);
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1; // unknowns last
+    if (vb == null) return -1;
+    return va - vb;
+  };
+
+  // Show one category, sorted; ties break on the other key, then list order
+  const render = () => {
+    const other = sortKey === 'price' ? 'distance' : 'price';
+    const sorted = [...cards].sort((a, b) => compare(sortKey, a, b) || compare(other, a, b) || a.index - b.index);
+    let shown = 0;
+    sorted.forEach(({ spot, card }) => {
+      const match = spot.category === category;
+      card.hidden = !match;
+      if (match) card.style.setProperty('--delay', `${(shown++ % 3) * 0.08}s`);
+      grid.appendChild(card);
+    });
+  };
+
+  render();
+
+  const controls = document.querySelector('[data-todo-controls]');
+  if (!controls) return;
+  controls.hidden = false;
+  controls.addEventListener('click', (e) => {
+    const button = e.target.closest('button[data-category], button[data-sort]');
+    if (!button) return;
+    const group = button.dataset.category ? '[data-category]' : '[data-sort]';
+    controls.querySelectorAll(`button${group}`).forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === button));
+    });
+    if (button.dataset.category) category = button.dataset.category;
+    else sortKey = button.dataset.sort;
+    render();
   });
 }
 

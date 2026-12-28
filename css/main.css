@@ -1285,6 +1285,114 @@ main,
   color: var(--ivory);
 }
 
+/* Things to do: category tabs + cards (built on the hotel card styles) */
+.todo__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.todo__controls .hotels__sort {
+  margin-bottom: 0;
+}
+
+.todo__tabs {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--gold-faint);
+}
+
+.todo__tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: -1px;
+  padding: 0.6rem clamp(0.6rem, 2.5vw, 1.4rem) 0.9rem;
+  padding-left: calc(clamp(0.6rem, 2.5vw, 1.4rem) + 0.24em);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ivory-soft);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.todo__tabs button svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--gold);
+  opacity: 0.65;
+  transition: opacity 0.3s;
+}
+
+.todo__tabs button:hover {
+  color: var(--ivory);
+}
+
+.todo__tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+  color: var(--gold);
+}
+
+.todo__tabs button[aria-pressed="true"] svg {
+  opacity: 1;
+}
+
+.spot__where {
+  margin: 0 0 0.4rem;
+  color: var(--frost);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.spot .hotel__name {
+  font-size: 1.35rem;
+}
+
+.spot .hotel__amount {
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+
+.spot__off {
+  opacity: 0.25;
+}
+
+.spot__ours {
+  color: var(--ivory);
+}
+
+.spot__ours svg {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.4rem;
+  color: var(--gold);
+  vertical-align: -0.12em;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .hotels__fine {
   max-width: 40rem;
   margin: 1.75rem auto 0;
