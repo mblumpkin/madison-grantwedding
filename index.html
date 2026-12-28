@@ -3,28 +3,610 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Responsive Layouts</title>
-  <meta name="description" content="This site will serve as the hub for many sub responsive layouts">
+  <title>Madison &amp; Grant · Bella Notte</title>
+  <meta name="description" content="Join Madison Lumpkin and Grant Penton on January 7, 2028 in Orlando, Florida: a ceremony at Holy Family Catholic Church and a night in Italy at Loews Portofino Bay Hotel at Universal Orlando.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
+  <meta property="og:title" content="Madison &amp; Grant · Bella Notte">
+  <meta property="og:description" content="A night in Italy · January 7, 2028 · Orlando, Florida">
+  <meta property="og:type" content="website">
+  <!-- Once the site is live, change this to the full address, e.g. https://yoursite.com/img/og-image.jpg -->
+  <meta property="og:image" content="img/og-image.jpg">
 
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="icon" href="icon.png">
-  <!-- Place favicon.ico in the root directory -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#020923">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+  <link rel="preload" as="image" href="img/hero.jpg">
 
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/main.css">
 
-  <meta name="theme-color" content="#fafafa">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 
 <body>
-  <!-- Place your site's HTML here -->
-  <p>This text will display on your site! Jan 19</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Starry night sky, drawn by js/main.js -->
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+  <!-- Reusable icons -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-moon" viewBox="0 0 32 32">
+      <path d="M13.33 4.12A12 12 0 1 0 25.33 22.12A11 11 0 0 1 13.33 4.12Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-sparkle" viewBox="-10 -10 20 20">
+      <path d="M0-10C.8-3.2 3.2-.8 10 0 3.2.8.8 3.2 0 10-.8 3.2-3.2.8-10 0-3.2-.8-.8-3.2 0-10Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-ornament" viewBox="0 0 72 32">
+      <path transform="translate(8 16) scale(.42)" d="M0-10C.8-3.2 3.2-.8 10 0 3.2.8.8 3.2 0 10-.8 3.2-3.2.8-10 0-3.2-.8-.8-3.2 0-10Z" fill="currentColor" />
+      <path transform="translate(22 0)" d="M13.33 4.12A12 12 0 1 0 25.33 22.12A11 11 0 0 1 13.33 4.12Z" fill="currentColor" />
+      <path transform="translate(64 16) scale(.42)" d="M0-10C.8-3.2 3.2-.8 10 0 3.2.8.8 3.2 0 10-.8 3.2-3.2.8-10 0-3.2-.8-.8-3.2 0-10Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24">
+      <path d="M3 11.2 21 4l-6.4 16.6-3.3-7.2L3 11.2Zm8.3 2.2L21 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <circle cx="7" cy="12" r="4" />
+        <path d="M11 12h10M18 12v3M15.2 12v2.2" />
+      </g>
+    </symbol>
+    <symbol id="i-boat" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3.5 15.5h17l-2 3h-13z" />
+        <path d="M12 15.5V3.5l6 9.5h-6" />
+        <path d="M2.5 21.2c1.6-.8 3.2.8 4.8 0s3.2.8 4.7 0 3.2.8 4.8 0 3.2.8 4.7 0" />
+      </g>
+    </symbol>
+    <symbol id="i-church" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 2v4M10.2 3.8h3.6" />
+        <path d="M12 6.5 6.5 12v9h11v-9z" />
+        <path d="M10.2 21v-3.6a1.8 1.8 0 0 1 3.6 0V21" />
+      </g>
+    </symbol>
+    <symbol id="i-stars" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M10 3c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5C7.4 8.9 9.4 6.9 10 3Z" />
+        <path d="M18 14c.3 2 1.3 3 3.3 3.3-2 .3-3 1.3-3.3 3.3-.3-2-1.3-3-3.3-3.3 2-.3 3-1.3 3.3-3.3Z" />
+      </g>
+    </symbol>
+    <symbol id="i-dress" viewBox="0 0 24 24">
+      <path d="M9 2.5v3.2L7.4 9.5 4.5 21.5h15L16.6 9.5 15 5.7V2.5M9 5.7h6M7.4 9.5h9.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
+        <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+        <path d="M12 12.4c.3 1.5 1 2.2 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.3 2.2-1 2.5-2.5Z" />
+      </g>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 16.5h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A2.9 2.9 0 0 0 7 16.5Z" />
+        <path d="M9 19.5l-.7 1.5M13 19.5l-.7 1.5M17 19.5l-.7 1.5" />
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand" href="#home" aria-label="Madison and Grant, back to top">M<span>&amp;</span>G</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <span class="nav__bar"></span><span class="nav__bar"></span><span class="nav__bar"></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#travel">Travel</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#registry">Registry</a></li>
+        <li><a href="#important">Important</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HOME ============================== -->
+    <section class="hero" id="home" aria-label="Welcome">
+      <div class="hero__photo">
+        <img src="img/hero.jpg" alt="Madison and Grant beneath the oak trees" width="1536" height="1024">
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker" lang="it" style="--i:0">Ci sposiamo!</p>
+        <p class="hero__eyebrow" style="--i:1">We're getting married</p>
+        <h1 class="hero__names" style="--i:2">
+          <span class="hero__name">Madison</span>
+          <span class="hero__name hero__name--second"><span class="amp">&amp;</span> Grant</span>
+        </h1>
+        <div class="ornament" aria-hidden="true" style="--i:3"><svg><use href="#i-ornament" /></svg></div>
+        <p class="hero__date" data-wedding-date style="--i:4">Friday, January 7, 2028</p>
+        <p class="hero__place" style="--i:5">Holy Family Catholic Church<br>&amp; Loews Portofino Bay Hotel<br>Orlando, Florida</p>
+        <div class="countdown" data-countdown role="timer" aria-label="Countdown to the wedding" style="--i:6" hidden>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="days">0</span><span class="countdown__label">Days</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="hours">0</span><span class="countdown__label">Hours</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="minutes">0</span><span class="countdown__label">Minutes</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="seconds">0</span><span class="countdown__label">Seconds</span></div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#story">Scroll</a>
+    </section>
+
+    <!-- ============================ OUR STORY =========================== -->
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__script" lang="it">La Nostra Storia</p>
+          <h2 class="section-head__title" id="story-title">Our Story</h2>
+          <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+        </header>
+
+        <div class="story-intro">
+          <figure class="arch arch--tall reveal">
+            <img src="img/story.jpg" alt="Madison and Grant holding hands, showing their matching forearm tattoos" width="880" height="1320" loading="lazy">
+          </figure>
+          <div class="story-intro__text reveal" style="--delay:.15s">
+            <p class="lead">Some stories are written in the stars. Ours is still being written, and we would love for you to be there for our favorite chapter yet.</p>
+            <!-- EDIT: replace with your story -->
+            <p>[I WILL WRITE OUR STORY HERE :0]</p>
+            <p class="signature">Madison &amp; Grant</p>
+          </div>
+        </div>
+
+        <!-- EDIT: dates and details for each chapter -->
+        <ol class="constellation">
+          <li class="constellation__item" style="--dx:-26px; --dx-sm:0px">
+            <svg class="constellation__star" aria-hidden="true"><use href="#i-sparkle" /></svg>
+            <div class="constellation__body reveal">
+              <p class="constellation__date">[Month, Year]</p>
+              <h3 class="constellation__title">How We Met</h3>
+              <p>[Where you first crossed paths, and what you first noticed about each other.]</p>
+            </div>
+          </li>
+          <li class="constellation__item" style="--dx:30px; --dx-sm:14px">
+            <svg class="constellation__star" aria-hidden="true"><use href="#i-sparkle" /></svg>
+            <div class="constellation__body reveal">
+              <p class="constellation__date">[Month, Year]</p>
+              <h3 class="constellation__title">The First Date</h3>
+              <p>[Where you went, what you talked about, and who was more nervous.]</p>
+            </div>
+          </li>
+          <li class="constellation__item" style="--dx:-12px; --dx-sm:4px">
+            <svg class="constellation__star" aria-hidden="true"><use href="#i-sparkle" /></svg>
+            <div class="constellation__body reveal">
+              <p class="constellation__date">[Month, Year]</p>
+              <h3 class="constellation__title">The Question</h3>
+              <p>[The story of the proposal: where, how, and the answer.]</p>
+            </div>
+          </li>
+          <li class="constellation__item" style="--dx:22px; --dx-sm:18px">
+            <svg class="constellation__star constellation__star--bright" aria-hidden="true"><use href="#i-sparkle" /></svg>
+            <div class="constellation__body reveal">
+              <p class="constellation__date" data-wedding-date data-format="month">Bella Notte</p>
+              <h3 class="constellation__title">Forever Begins</h3>
+              <p>Under an Italian sky full of stars, surrounded by the people we love most, we'll begin our next chapter together.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== TRAVEL ============================ -->
+    <section class="section section--band" id="travel" aria-labelledby="travel-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__script" lang="it">Il Viaggio</p>
+          <h2 class="section-head__title" id="travel-title">Travel</h2>
+          <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+        </header>
+
+        <div class="venue">
+          <figure class="arch arch--art reveal">
+            <img src="img/portofino-night.svg" alt="Illustration of an Italian harbor village glowing beneath a starry sky and crescent moon" width="480" height="640" loading="lazy">
+          </figure>
+          <div class="venue__text reveal" style="--delay:.15s">
+            <div class="venue__stop">
+              <p class="eyebrow">The Ceremony &middot; 3:00 PM</p>
+              <h3 class="venue__name">Holy Family Catholic Church</h3>
+              <p>We'll exchange vows in the church's chapel, surrounded by the people we love most.</p>
+              <address class="venue__address">
+                5125 South Apopka Vineland Road<br>
+                Orlando, Florida 32819
+              </address>
+              <div class="btn-row">
+                <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=Holy+Family+Catholic+Church+5125+S+Apopka+Vineland+Rd+Orlando+FL+32819" target="_blank" rel="noopener">Get Directions</a>
+              </div>
+            </div>
+
+            <div class="venue__stop">
+              <p class="eyebrow">The Reception &middot; 6:00 &ndash; 9:00 PM</p>
+              <h3 class="venue__name">Loews Portofino Bay Hotel <span>at Universal Orlando</span></h3>
+              <p>Inspired by the seaside village of Portofino on the Italian Riviera, with a sparkling harbor, cobblestone piazzas, and evenings that glow long after the sun goes down.</p>
+              <address class="venue__address">
+                5601 Universal Boulevard<br>
+                Orlando, Florida 32819
+              </address>
+              <div class="btn-row">
+                <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=Loews+Portofino+Bay+Hotel+5601+Universal+Blvd+Orlando+FL+32819" target="_blank" rel="noopener">Get Directions</a>
+                <a class="btn" href="https://www.universalorlando.com/web/en/us/places-to-stay/loews-portofino-bay-hotel" target="_blank" rel="noopener">Visit the Hotel</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Where to stay -->
+        <header class="subhead reveal">
+          <p class="subhead__script" lang="it">Dove Alloggiare</p>
+          <h3 class="subhead__title">Where to Stay</h3>
+        </header>
+
+        <div class="room-block frame reveal">
+          <svg class="room-block__icon" aria-hidden="true"><use href="#i-key" /></svg>
+          <div>
+            <p class="eyebrow">Our Room Block &middot; Coming Soon</p>
+            <h4 class="room-block__name">Loews Portofino Bay Hotel</h4>
+            <!-- EDIT: once the block is confirmed, add the booking link, group code, and book-by date here -->
+            <p>We're working on securing a block of rooms at a special group rate. Booking details will be shared here as soon as they're ready.</p>
+          </div>
+        </div>
+
+        <div class="hotels">
+          <h4 class="hotels__title reveal">Other Hotels in the Area</h4>
+          <p class="hotels__intro reveal">Portofino Bay is a splurge, so if you'd like something more budget-friendly, here are a few nearby options at a range of prices.</p>
+          <div class="hotels__sort reveal" role="group" aria-label="Sort hotels" data-hotel-sort hidden>
+            <span class="hotels__sort-label">Sort by</span>
+            <button type="button" data-sort="price" aria-pressed="true">Price</button>
+            <button type="button" data-sort="church" aria-pressed="false">Closest to the church</button>
+            <button type="button" data-sort="portofino" aria-pressed="false">Closest to Portofino</button>
+          </div>
+          <!-- Hotel cards are built from the HOTELS list at the top of js/main.js -->
+          <div class="hotels__grid" data-hotels></div>
+          <p class="hotels__fine reveal">Rates are approximate nightly prices for a room with two beds and one bathroom, based on the same January weekend in 2027, before taxes and fees. Expect them to change. Distances are by car.</p>
+        </div>
+
+        <!-- Travel tips -->
+        <header class="subhead reveal">
+          <p class="subhead__script" lang="it">Consigli di Viaggio</p>
+          <h3 class="subhead__title">Travel Tips</h3>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal">
+            <svg class="card__icon" aria-hidden="true"><use href="#i-plane" /></svg>
+            <h4 class="card__title">Flying In</h4>
+            <p><strong>Orlando International (MCO)</strong> is the closest airport, about 25 minutes from Portofino Bay.</p>
+            <p><strong>Orlando Sanford (SFB)</strong> is about 50 minutes away and is often served by budget airlines.</p>
+          </article>
+          <article class="card reveal" style="--delay:.1s">
+            <svg class="card__icon" aria-hidden="true"><use href="#i-boat" /></svg>
+            <h4 class="card__title">Getting Around</h4>
+            <p>Rideshare, taxis, and rental cars are all easy from either airport. The church is a short drive from the hotel, so plan on a car or rideshare between the ceremony and reception.</p>
+            <p>At the hotel, water taxis and walking paths connect you to Universal CityWalk and the parks.</p>
+          </article>
+          <article class="card reveal" style="--delay:.2s">
+            <svg class="card__icon" aria-hidden="true"><use href="#i-stars" /></svg>
+            <h4 class="card__title">Make a Trip of It</h4>
+            <p>Portofino Bay guests receive perks like Early Park Admission and Universal Express Unlimited ride access at Universal Studios Florida and Islands of Adventure.</p>
+            <p class="card__fine">Perks are set by the hotel and may change. Confirm when you book.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= SCHEDULE =========================== -->
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__script" lang="it">Il Programma</p>
+          <h2 class="section-head__title" id="schedule-title">Schedule</h2>
+          <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+        </header>
+
+        <div class="program reveal">
+          <!-- OPTIONAL: if you host a welcome event the night before, remove the comment markers around this block.
+          <div class="program__day">
+            <h3 class="program__day-title"><span class="program__day-script" lang="it">La Vigilia</span> Thursday, January 6, 2028</h3>
+            <div class="event">
+              <p class="event__time">[Time]</p>
+              <h4 class="event__name">Welcome Aperitivo</h4>
+              <p class="event__it" lang="it">Aperitivo di Benvenuto</p>
+              <p class="event__desc">Kick off the weekend with drinks and a warm welcome. [Location]</p>
+            </div>
+          </div>
+          <div class="program__divider" aria-hidden="true"><svg><use href="#i-sparkle" /></svg></div>
+          -->
+
+          <div class="program__day">
+            <h3 class="program__day-title"><span class="program__day-script" lang="it">Il Grande Giorno</span> <span data-wedding-date>Friday, January 7, 2028</span></h3>
+            <div class="event">
+              <p class="event__time">3:00 PM</p>
+              <h4 class="event__name">The Ceremony</h4>
+              <p class="event__it" lang="it">La Cerimonia</p>
+              <p class="event__desc">Join us in the chapel as we say &ldquo;I do.&rdquo;</p>
+              <p class="event__place">Holy Family Catholic Church &middot; 5125 S. Apopka Vineland Road</p>
+            </div>
+
+            <div class="event">
+              <p class="event__time">After the Ceremony</p>
+              <h4 class="event__name">Photos at Portofino Bay</h4>
+              <p class="event__it" lang="it">Foto al Porto</p>
+            </div>
+
+            <p class="program__interlude">While we take photos, there's time to check in, freshen up, and make your way to the harbor.</p>
+
+            <div class="event">
+              <p class="event__time">6:00 &ndash; 9:00 PM</p>
+              <h4 class="event__name">The Reception</h4>
+              <p class="event__it" lang="it">Il Ricevimento</p>
+              <p class="event__part"><span class="event__part-time">6:00 &ndash; 7:00 PM</span> Cocktail Hour <span class="event__part-it" lang="it">&middot; L'Aperitivo</span></p>
+              <p class="event__desc">After cocktail hour, it's dinner, dancing, and a night in Italy under the stars.</p>
+              <p class="event__place">Loews Portofino Bay Hotel at Universal Orlando</p>
+            </div>
+          </div>
+
+          <!-- OPTIONAL: if you host a farewell brunch, remove the comment markers around this block.
+          <div class="program__divider" aria-hidden="true"><svg><use href="#i-sparkle" /></svg></div>
+          <div class="program__day">
+            <h3 class="program__day-title"><span class="program__day-script" lang="it">Arrivederci</span> Saturday, January 8, 2028</h3>
+            <div class="event">
+              <p class="event__time">[Time]</p>
+              <h4 class="event__name">Farewell Brunch</h4>
+              <p class="event__it" lang="it">Il Brunch d'Addio</p>
+              <p class="event__desc">One last cappuccino together before you head home. [Location]</p>
+            </div>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== RSVP ============================= -->
+    <section class="section section--band" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__script" lang="it">Ci Sarai?</p>
+          <h2 class="section-head__title" id="rsvp-title">RSVP</h2>
+          <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+        </header>
+
+        <!-- Shown until rsvpOpen is set to true in js/main.js -->
+        <div class="notice reveal" data-locked="rsvp">
+          <svg class="notice__icon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <p class="notice__title" lang="it">Presto</p>
+          <p class="notice__caps">Coming soon</p>
+          <p>Our RSVP will be accessible after formal invitations are sent out. Please check back then. We can't wait to celebrate with you!</p>
+        </div>
+
+        <div data-unlocked="rsvp" hidden>
+          <form class="rsvp-form frame" id="rsvp-form">
+            <p class="rsvp-form__intro">Kindly reply by <span data-rsvp-deadline>[RSVP deadline]</span>.</p>
+            <p class="rsvp-form__welcome" data-rsvp-welcome hidden></p>
+
+            <div class="field">
+              <label for="rsvp-name">Full name</label>
+              <input id="rsvp-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            </div>
+
+            <div class="field">
+              <label for="rsvp-email">Email <span class="field__hint">(optional, so we can reach you)</span></label>
+              <input id="rsvp-email" name="email" type="email" autocomplete="email" maxlength="200">
+            </div>
+
+            <fieldset class="field">
+              <legend>Will you join us?</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="attending" value="yes" required>
+                  <span><strong>Joyfully accepts</strong><em lang="it">Ci sarò!</em></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="attending" value="no">
+                  <span><strong>Regretfully declines</strong><em lang="it">Purtroppo no</em></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field" data-if-attending>
+              <label for="rsvp-party">Number in your party <span class="field__hint">(including you)</span></label>
+              <select id="rsvp-party" name="partySize">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+
+            <div class="field" data-if-attending>
+              <label for="rsvp-guests">Names of everyone in your party</label>
+              <input id="rsvp-guests" name="guests" type="text" maxlength="500">
+            </div>
+
+            <div class="field" data-if-attending>
+              <label for="rsvp-dietary">Allergies or dietary needs</label>
+              <input id="rsvp-dietary" name="dietary" type="text" maxlength="500">
+            </div>
+
+            <div class="field" data-if-attending>
+              <label for="rsvp-song">A song that will get you dancing</label>
+              <input id="rsvp-song" name="song" type="text" maxlength="200">
+            </div>
+
+            <div class="field">
+              <label for="rsvp-message">A note for the couple <span class="field__hint">(optional)</span></label>
+              <textarea id="rsvp-message" name="message" rows="3" maxlength="1000"></textarea>
+            </div>
+
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <div class="field field--trap" aria-hidden="true">
+              <label for="rsvp-website">Website</label>
+              <input id="rsvp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn--solid rsvp-form__submit" type="submit">Send RSVP</button>
+            <p class="rsvp-form__status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="notice rsvp-thanks" data-rsvp-thanks hidden tabindex="-1">
+            <svg class="notice__icon" aria-hidden="true"><use href="#i-heart" /></svg>
+            <p class="notice__title" lang="it">Grazie!</p>
+            <p data-rsvp-thanks-message></p>
+            <button class="btn" type="button" data-rsvp-again>Update my RSVP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= REGISTRY =========================== -->
+    <section class="section" id="registry" aria-labelledby="registry-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__script" lang="it">Lista Nozze</p>
+          <h2 class="section-head__title" id="registry-title">Registry</h2>
+          <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+        </header>
+
+        <!-- Shown until registryOpen is set to true in js/main.js -->
+        <div class="notice reveal" data-locked="registry">
+          <svg class="notice__icon" aria-hidden="true"><use href="#i-stars" /></svg>
+          <p class="notice__title" lang="it">Presto</p>
+          <p class="notice__caps">Coming soon</p>
+          <p>Our registry will be accessible after formal invitations are sent out. Truly, your presence under the stars with us is the greatest gift of all.</p>
+        </div>
+
+        <!-- EDIT: registry names and links -->
+        <div data-unlocked="registry" hidden>
+          <p class="registry__intro">Your presence is the greatest gift of all. For those who have asked, we've registered at the places below.</p>
+          <div class="cards cards--registry">
+            <a class="card card--link" href="#" target="_blank" rel="noopener">
+              <h3 class="card__title">[Registry One]</h3>
+              <p>View registry</p>
+            </a>
+            <a class="card card--link" href="#" target="_blank" rel="noopener">
+              <h3 class="card__title">[Registry Two]</h3>
+              <p>View registry</p>
+            </a>
+            <a class="card card--link" href="#" target="_blank" rel="noopener">
+              <h3 class="card__title">[Registry Three]</h3>
+              <p>View registry</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ IMPORTANT =========================== -->
+    <section class="section section--band" id="important" aria-labelledby="important-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-head__script" lang="it">Da Sapere</p>
+          <h2 class="section-head__title" id="important-title">Important</h2>
+          <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+        </header>
+
+        <!-- EDIT: confirm each of these -->
+        <div class="details">
+          <div class="detail reveal">
+            <svg class="detail__icon" aria-hidden="true"><use href="#i-dress" /></svg>
+            <h3 class="detail__label">Dress Code</h3>
+            <p class="detail__value">Black Tie Optional</p>
+            <p>Think evening in Italy: midnight blues, deep jewel tones, and a touch of gold.</p>
+          </div>
+          <div class="detail reveal" style="--delay:.1s">
+            <svg class="detail__icon" aria-hidden="true"><use href="#i-calendar" /></svg>
+            <h3 class="detail__label">Kindly Reply By</h3>
+            <p class="detail__value" data-rsvp-deadline>[RSVP deadline]</p>
+            <p>The RSVP form opens once formal invitations are sent.</p>
+          </div>
+          <div class="detail reveal" style="--delay:.2s">
+            <svg class="detail__icon" aria-hidden="true"><use href="#i-heart" /></svg>
+            <h3 class="detail__label">Guests</h3>
+            <p class="detail__value">Adults Only</p>
+            <p>We love your little ones, but our celebration is adults only, so guests under 16 can't attend. Please come as named on your invitation.</p>
+          </div>
+          <div class="detail reveal" style="--delay:.3s">
+            <svg class="detail__icon" aria-hidden="true"><use href="#i-cloud" /></svg>
+            <h3 class="detail__label">January Weather</h3>
+            <p class="detail__value">Mild Days, Cool Nights</p>
+            <p>Orlando averages highs in the low 70s, and evenings can dip into the 50s. Bring a wrap or jacket for the night.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details class="reveal">
+            <summary>Is there time between the ceremony and reception?</summary>
+            <div class="faq__body">
+              <p>Yes! The ceremony begins at 3:00 PM at Holy Family Catholic Church. Afterward, we'll be taking photos at Portofino Bay, and the reception begins with cocktail hour at 6:00 PM at Loews Portofino Bay Hotel. In between, there's time to check in, freshen up, and make the short drive over.</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>Can I bring my children?</summary>
+            <div class="faq__body">
+              <p>Our wedding is an adults-only event, so we're unable to host guests under 16. We hope you'll enjoy a night out with us!</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>Do I need theme park tickets?</summary>
+            <div class="faq__body">
+              <p>Not for the wedding! But Universal Studios Florida, Islands of Adventure, Volcano Bay, and Epic Universe are all close by, so it's easy to turn the weekend into a getaway.</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>Is there parking at the hotel?</summary>
+            <div class="faq__body">
+              <p>Yes. Portofino Bay offers self and valet parking for a fee. Rideshare drop-off is right at the hotel entrance.</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>I have dietary restrictions. What should I do?</summary>
+            <div class="faq__body">
+              <p>Just let us know on your RSVP and we'll make sure you're taken care of.</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>Can I take photos during the ceremony?</summary>
+            <div class="faq__body">
+              <p>We'd love for you to be fully present with us, so we kindly ask that phones stay tucked away during the ceremony. Our photographer will capture every moment, and you're welcome to snap away at the reception!</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>When will the RSVP and registry open?</summary>
+            <div class="faq__body">
+              <p>Both will be accessible here after formal invitations are sent out.</p>
+            </div>
+          </details>
+          <details class="reveal">
+            <summary>Who can I contact with questions?</summary>
+            <div class="faq__body">
+              <p>Reach out to Madison or Grant anytime. We're always happy to help.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__script" lang="it">Bella Notte</p>
+    <p class="footer__names">Madison Lumpkin &amp; Grant Penton</p>
+    <p class="footer__meta"><span data-wedding-date data-format="short">January 7, 2028</span> &middot; Orlando, Florida</p>
+    <div class="ornament" aria-hidden="true"><svg><use href="#i-ornament" /></svg></div>
+    <p class="footer__love" lang="it">Con amore</p>
+    <a class="footer__top" href="#home">Back to top</a>
+  </footer>
+
   <script src="js/main.js"></script>
 </body>
 
