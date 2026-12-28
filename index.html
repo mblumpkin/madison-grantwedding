@@ -228,6 +228,29 @@
             </div>
           </li>
         </ol>
+
+        <!-- Fun facts: tap to open. Add, remove, or reword any line. -->
+        <details class="fold fold--narrow reveal">
+          <summary class="fold__summary">
+            <h3 class="fold__title">Fun Facts About Us</h3>
+            <span class="fold__hint">Ten little things you might not know about Madi &amp; Grant</span>
+            <span class="fold__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold__body">
+            <ul class="facts">
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Their first kiss was while watching Madi's favorite Christmas movie "Love Hard".</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Their favorite place to eat out at together is Sushi Masa in Baton Rouge.</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Before they dated, Madi did Grant's Halloween makeup when he dressed as the Joker.</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Madi and Grant are currently learning Italian and American Sign Language together!</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>They are complete opposites when it comes to food. Madi is pollotarian, and Grant's favorite food is medium-rare steak.</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Grant once performed "I'm Just Ken" with one of his friends in front of a theater-filled audience to the promise that Madi would bring them to Longhorn's.</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Madi and Grant didn't know until they were dating that they lived one minute from each other.</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Some of their favorite hobbies together are fishing, traveling, rock climbing, working out, board games, and so so much more.</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>They have matching tattoos of the Gospel reading that will be at their wedding!</li>
+              <li><svg aria-hidden="true"><use href="#i-sparkle" /></svg>Madi and Grant's favorite part of going to Los Angeles was riding in a Waymo.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -290,19 +313,26 @@
           </div>
         </div>
 
-        <div class="hotels">
-          <h4 class="hotels__title reveal">Other Hotels in the Area</h4>
-          <p class="hotels__intro reveal">Portofino Bay is a splurge, so if you'd like something more budget-friendly, here are a few nearby options at a range of prices.</p>
-          <div class="hotels__sort reveal" role="group" aria-label="Sort hotels" data-hotel-sort hidden>
-            <span class="hotels__sort-label">Sort by</span>
-            <button type="button" data-sort="price" aria-pressed="true">Price</button>
-            <button type="button" data-sort="church" aria-pressed="false">Closest to the church</button>
-            <button type="button" data-sort="portofino" aria-pressed="false">Closest to Portofino</button>
+        <!-- Other hotels: tap to open -->
+        <details class="fold hotels reveal">
+          <summary class="fold__summary">
+            <h4 class="fold__title">Other Hotels in the Area</h4>
+            <span class="fold__hint" data-hotel-hint>Budget-friendly options nearby, with prices and distances</span>
+            <span class="fold__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold__body">
+            <p class="hotels__intro">Portofino Bay is a splurge, so if you'd like something more budget-friendly, here are a few nearby options at a range of prices.</p>
+            <div class="hotels__sort" role="group" aria-label="Sort hotels" data-hotel-sort hidden>
+              <span class="hotels__sort-label">Sort by</span>
+              <button type="button" data-sort="price" aria-pressed="true">Price</button>
+              <button type="button" data-sort="church" aria-pressed="false">Closest to the church</button>
+              <button type="button" data-sort="portofino" aria-pressed="false">Closest to Portofino</button>
+            </div>
+            <!-- Hotel cards are built from the HOTELS list at the top of js/main.js -->
+            <div class="hotels__grid" data-hotels></div>
+            <p class="hotels__fine">Rates are approximate nightly prices for a room with two beds and one bathroom, based on the same January weekend in 2027, before taxes and fees. Expect them to change. Distances are by car.</p>
           </div>
-          <!-- Hotel cards are built from the HOTELS list at the top of js/main.js -->
-          <div class="hotels__grid" data-hotels></div>
-          <p class="hotels__fine reveal">Rates are approximate nightly prices for a room with two beds and one bathroom, based on the same January weekend in 2027, before taxes and fees. Expect them to change. Distances are by car.</p>
-        </div>
+        </details>
 
         <!-- Travel tips -->
         <header class="subhead reveal">
@@ -337,24 +367,33 @@
           <h3 class="subhead__title">Things to Do in Orlando</h3>
         </header>
 
-        <div class="todo">
-          <p class="hotels__intro reveal">Turning the trip into a getaway? Here are a few of our favorite spots around town, plus plenty of budget-friendly and free ideas.</p>
-          <div class="todo__controls reveal" data-todo-controls hidden>
-            <div class="todo__tabs" role="group" aria-label="Choose a category">
-              <button type="button" data-category="food" aria-pressed="true"><svg aria-hidden="true"><use href="#i-fork" /></svg>Food</button>
-              <button type="button" data-category="activities" aria-pressed="false"><svg aria-hidden="true"><use href="#i-ticket" /></svg>Activities</button>
-              <button type="button" data-category="relax" aria-pressed="false"><svg aria-hidden="true"><use href="#i-leaf" /></svg>Relax</button>
+        <p class="hotels__intro reveal">Turning the trip into a getaway? Here are a few of our favorite spots around town, plus plenty of budget-friendly and free ideas.</p>
+
+        <!-- Things to do: tap to open -->
+        <details class="fold todo reveal">
+          <summary class="fold__summary">
+            <h4 class="fold__title">Food, Activities &amp; Relaxing</h4>
+            <span class="fold__hint" data-todo-hint>Places to eat, explore, and unwind, from free to splurge</span>
+            <span class="fold__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold__body">
+            <div class="todo__controls" data-todo-controls hidden>
+              <div class="todo__tabs" role="group" aria-label="Choose a category">
+                <button type="button" data-category="food" aria-pressed="true"><svg aria-hidden="true"><use href="#i-fork" /></svg>Food</button>
+                <button type="button" data-category="activities" aria-pressed="false"><svg aria-hidden="true"><use href="#i-ticket" /></svg>Activities</button>
+                <button type="button" data-category="relax" aria-pressed="false"><svg aria-hidden="true"><use href="#i-leaf" /></svg>Relax</button>
+              </div>
+              <div class="hotels__sort" role="group" aria-label="Sort things to do">
+                <span class="hotels__sort-label">Sort by</span>
+                <button type="button" data-sort="price" aria-pressed="true">Price</button>
+                <button type="button" data-sort="distance" aria-pressed="false">Closest to Portofino</button>
+              </div>
             </div>
-            <div class="hotels__sort" role="group" aria-label="Sort things to do">
-              <span class="hotels__sort-label">Sort by</span>
-              <button type="button" data-sort="price" aria-pressed="true">Price</button>
-              <button type="button" data-sort="distance" aria-pressed="false">Closest to Portofino</button>
-            </div>
+            <!-- These cards are built from the THINGS_TO_DO list at the top of js/main.js -->
+            <div class="hotels__grid" data-todo></div>
+            <p class="hotels__fine">Price guide, per person: $ under $25 &middot; $$ $25&ndash;50 &middot; $$$ $50&ndash;100 &middot; $$$$ over $100. Distances are from Portofino Bay, by car unless marked as a walk. Prices change often, so check before you go.</p>
           </div>
-          <!-- These cards are built from the THINGS_TO_DO list at the top of js/main.js -->
-          <div class="hotels__grid" data-todo></div>
-          <p class="hotels__fine reveal">Price guide, per person: $ under $25 &middot; $$ $25&ndash;50 &middot; $$$ $50&ndash;100 &middot; $$$$ over $100. Distances are from Portofino Bay, by car unless marked as a walk. Prices change often, so check before you go.</p>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -603,49 +642,49 @@
             <summary>Is there time between the ceremony and reception?</summary>
             <div class="faq__body">
               <p>Yes! The ceremony begins at 3:00 PM at Holy Family Catholic Church. Afterward, we'll be taking photos at Portofino Bay, and the reception begins with cocktail hour at 6:00 PM at Loews Portofino Bay Hotel. In between, there's time to check in, freshen up, and make the short drive over.</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>Can I bring my children?</summary>
             <div class="faq__body">
               <p>Our wedding is an adults-only event, so we're unable to host guests under 16. We hope you'll enjoy a night out with us!</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>Do I need theme park tickets?</summary>
             <div class="faq__body">
               <p>Not for the wedding! But Universal Studios Florida, Islands of Adventure, Volcano Bay, and Epic Universe are all close by, so it's easy to turn the weekend into a getaway.</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>Is there parking at the hotel?</summary>
             <div class="faq__body">
               <p>Yes. Portofino Bay offers self and valet parking for a fee. Rideshare drop-off is right at the hotel entrance.</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>I have dietary restrictions. What should I do?</summary>
             <div class="faq__body">
               <p>Just let us know on your RSVP and we'll make sure you're taken care of.</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>Can I take photos during the ceremony?</summary>
             <div class="faq__body">
               <p>We'd love for you to be fully present with us, so we kindly ask that phones stay tucked away during the ceremony. Our photographer will capture every moment, and you're welcome to snap away at the reception!</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>When will the RSVP and registry open?</summary>
             <div class="faq__body">
               <p>Both will be accessible here after formal invitations are sent out.</p>
-            </div>
+          </div>
           </details>
           <details class="reveal">
             <summary>Who can I contact with questions?</summary>
             <div class="faq__body">
               <p>Reach out to Madison or Grant anytime. We're always happy to help.</p>
-            </div>
+          </div>
           </details>
         </div>
       </div>

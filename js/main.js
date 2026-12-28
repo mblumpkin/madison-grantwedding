@@ -473,6 +473,14 @@ function initHotels() {
 
   sortBy('price');
 
+  // Label on the closed panel, e.g. "6 nearby hotels, from about $105 a night"
+  const hint = document.querySelector('[data-hotel-hint]');
+  const prices = HOTELS.map((h) => h.price).filter((p) => p != null);
+  if (hint) {
+    const count = `${HOTELS.length} nearby ${HOTELS.length === 1 ? 'hotel' : 'hotels'}`;
+    hint.textContent = prices.length ? `${count}, from about $${Math.min(...prices)} a night` : count;
+  }
+
   const controls = document.querySelector('[data-hotel-sort]');
   if (!controls || cards.length < 2) return;
   controls.hidden = false;
@@ -569,6 +577,13 @@ function initThingsToDo() {
   };
 
   render();
+
+  // Label on the closed panel, e.g. "19 spots to eat, explore, and unwind (5 are free!)"
+  const hint = document.querySelector('[data-todo-hint]');
+  if (hint) {
+    const free = THINGS_TO_DO.filter((s) => s.price === 0).length;
+    hint.textContent = `${THINGS_TO_DO.length} spots to eat, explore, and unwind${free ? ` (${free} are free!)` : ''}`;
+  }
 
   const controls = document.querySelector('[data-todo-controls]');
   if (!controls) return;
